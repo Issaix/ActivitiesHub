@@ -1,14 +1,15 @@
-using AutoMapper;
+using EventsHub.Application.Core.Mapping;
 using EventsHub.Domain;
 using EventsHub.Persistence;
 using MediatR;
 
 namespace EventsHub.Application.Events.Commands;
+
 public class EditEvent
 {
     public class Command : IRequest
     {
-        public required Event Event {get; set;}
+        public required Event Event { get; set; }
     }
 
     public class Handler(AppDbContext context, IMapper mapper) : IRequestHandler<Command>

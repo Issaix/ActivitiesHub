@@ -1,7 +1,8 @@
-using Microsoft.EntityFrameworkCore;
-using EventsHub.Persistence;
-using EventsHub.Application.Events.Queries;
 using EventsHub.Application.Core;
+using EventsHub.Application.Core.Mapping;
+using EventsHub.Application.Events.Queries;
+using EventsHub.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,11 +14,11 @@ builder.Services.AddDbContext<AppDbContext>(opt =>
 });
 
 builder.Services.AddCors();
-builder.Services.AddMediatR(opt => 
+builder.Services.AddMediatR(opt =>
     opt.RegisterServicesFromAssemblyContaining<GetEventList.Handler>()
 );
 
-builder.Services.AddAutoMapper(typeof(MappingProfiles).Assembly);
+builder.Services.AddMapper(typeof(MappingProfiles).Assembly);
 
 var app = builder.Build();
 

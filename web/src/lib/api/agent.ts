@@ -16,16 +16,22 @@ agent.interceptors.request.use((config) => {
   return config
 })
 
-agent.interceptors.response.use(async (response) => {
-  try {
-    await sleep(1000)
-    return response
-  } catch (error) {
-    console.log(error)
-    return Promise.reject(error)
-  } finally {
+agent.interceptors.response.use(
+  async (response) => {
+    try {
+      await sleep(1000)
+      return response
+    } catch (error) {
+      console.log(error)
+      return Promise.reject(error)
+    } finally {
+      store.uiStore.setLoading(false)
+    }
+  },
+  (error) => {
     store.uiStore.setLoading(false)
-  }
-})
+    return Promise.reject(error)
+  },
+)
 
 export default agent

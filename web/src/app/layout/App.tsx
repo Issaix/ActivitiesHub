@@ -18,10 +18,6 @@ function App() {
           </Container>
         </>
       )}
-      <NavBar />
-      <Container maxWidth="xl" sx={{ mt: 3 }}>
-        <Outlet />
-      </Container>
     </Box>
   )
 }
